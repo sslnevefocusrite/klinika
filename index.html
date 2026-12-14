@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1C1D20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Klinika." />
+  <meta name="description" content="Spaced-Repetition Wissenskarte für die österreichische Basisausbildung und Allgemeinmedizin (AMuFM)." />
+  <title>Klinika. · Basisausbildung &amp; Allgemeinmedizin</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Persistent Interactive Hex World Map -->
+    <div id="map-layer" class="map-layer" aria-label="Medizinische Wissenskarte">
+      <div id="map-viewport" class="map-viewport">
+        <svg id="hex-map-svg" class="hex-map-svg" role="application" aria-label="Interaktive Themenkarte"></svg>
+        <div id="map-labels-layer" class="map-labels-layer"></div>
+      </div>
+
+      <!-- Top HUD -->
+      <header class="map-hud-top">
+        <div class="brand-lockup" id="brand-reset-btn" title="Karte zentrieren">
+          <h1 class="brand-wordmark">Klinika<span class="brand-dot">.</span></h1>
+          <div class="brand-subtitle">
+            <span>Basisausbildung</span>
+            <span>Allgemeinmedizin</span>
+          </div>
+        </div>
+
+        <div class="hud-top-actions">
+          <button id="btn-search" class="hud-circle-btn hud-white-btn" aria-label="Suchen" title="Themen, Medikamente &amp; Befunde suchen">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </button>
+          <button id="btn-studio" class="hud-circle-btn hud-white-btn" aria-label="Studio &amp; Klinik-Tools" title="Inhalte ergänzen &amp; Klinik-Rechner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+          <button id="btn-favorites" class="hud-circle-btn hud-white-btn" aria-label="Merkliste &amp; Tools" title="Favoriten &amp; Klinik-Rechner">
+            <svg viewBox="0 0 24 24" width="21" height="21" viewBox="0 0 24 24" fill="#F2B830" stroke="#F2B830" stroke-width="1.5">
+              <path d="M12 20.4l-1.35-1.23C5.4 14.42 2 11.34 2 7.6 2 4.55 4.42 2.2 7.5 2.2c1.74 0 3.41.81 4.5 2.09C13.09 3.01 14.76 2.2 16.5 2.2 19.58 2.2 22 4.55 22 7.6c0 3.74-3.4 6.82-8.65 11.58L12 20.4z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Curriculum Phase Filter Pill -->
+      <div class="map-phase-bar" role="tablist" aria-label="Ausbildungsphase filtern">
+        <button class="phase-pill active" data-phase="all" role="tab" aria-selected="true">Alle</button>
+        <button class="phase-pill" data-phase="basis" role="tab" aria-selected="false">Basisausbildung</button>
+        <button class="phase-pill" data-phase="amufm" role="tab" aria-selected="false">Allgemeinmedizin</button>
+      </div>
+
+      <!-- Subtle Map Zoom Controls (Right Side) -->
+      <div class="map-zoom-controls" aria-label="Karten-Zoom">
+        <button id="btn-zoom-in" class="zoom-mini-btn" aria-label="Hineinzoomen" title="Hineinzoomen">+</button>
+        <button id="btn-zoom-out" class="zoom-mini-btn" aria-label="Herauszoomen" title="Herauszoomen">−</button>
+        <button id="btn-zoom-fit" class="zoom-mini-btn" aria-label="Übersicht" title="Gesamtübersicht">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom HUD (Kinnu Signature Dock) -->
+      <nav class="map-hud-bottom" aria-label="Hauptnavigation">
+        <button id="btn-knowledge-bank" class="dock-side-group" aria-label="Knowledge Bank">
+          <span class="dock-circle-coral">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M12 3a7 7 0 0 0-7 7c0 2.1.9 4 2.4 5.3.4.3.6.8.6 1.3V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.4c0-.5.2-1 .6-1.3A7 7 0 0 0 12 3zm-1 14h2v2h-2v-2z"/>
+              <circle cx="9.5" cy="9" r="1.1" fill="#EF542B"/>
+              <circle cx="12.5" cy="7.5" r="1.1" fill="#EF542B"/>
+              <circle cx="14.5" cy="10" r="1.1" fill="#EF542B"/>
+              <circle cx="11.5" cy="11.2" r="1.1" fill="#EF542B"/>
+            </svg>
+            <span id="due-badge-dot" class="dock-badge hidden">0</span>
+          </span>
+          <span class="dock-label">Knowledge<br/>Bank</span>
+        </button>
+
+        <button id="btn-smart-session" class="dock-smart-pill">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M13 2L4.5 13.5h6L9.5 22 19.5 10.5h-6L13 2z"/>
+          </svg>
+          <span>Smart Session</span>
+        </button>
+
+        <button id="btn-challenge" class="dock-side-group" aria-label="Tägliche Klinik-Challenge">
+          <span class="dock-circle-coral">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M3 18h18v2H3v-2zm0-2L5 7l4.5 4L12 5l2.5 6L19 7l2 9H3z"/>
+            </svg>
+          </span>
+          <span class="dock-label">Challenge</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Dynamic Overlay Containers -->
+    <div id="pathway-drawer-root" class="overlay-root hidden"></div>
+    <div id="session-root" class="overlay-root hidden"></div>
+    <div id="lesson-root" class="overlay-root hidden"></div>
+    <div id="knowledge-bank-root" class="overlay-root hidden"></div>
+    <div id="challenge-root" class="overlay-root hidden"></div>
+    <div id="studio-root" class="overlay-root hidden"></div>
+    <div id="search-root" class="overlay-root hidden"></div>
+    <div id="modal-root" class="modal-root hidden"></div>
+    <div id="lightbox-root" class="lightbox-root hidden"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
