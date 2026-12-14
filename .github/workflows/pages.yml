@@ -1,0 +1,59 @@
+name: Deploy Klinika (main) & ÖÄK Demo (oeak-demo) to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - oeak-demo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch (Private Klinika App at /)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site_main
+
+      - name: Checkout oeak-demo branch (ÖÄK Demo at /oeak/)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: oeak-demo
+          path: site_oeak
+
+      - name: Assemble GitHub Pages artifact
+        run: |
+          mkdir -p _site
+          cp -r site_main/* _site/
+          cp site_main/.nojekyll _site/.nojekyll
+          if [ -d "site_oeak" ] && [ -f "site_oeak/index.html" ]; then
+            mkdir -p _site/oeak
+            cp -r site_oeak/* _site/oeak/
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
