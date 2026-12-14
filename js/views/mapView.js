@@ -361,16 +361,16 @@ export class HexMapView {
 
         if (completed) {
           poly.setAttribute('fill', pw.accent);
-          poly.setAttribute('stroke', 'rgba(0,0,0,0.32)');
+          poly.setAttribute('stroke', 'rgba(255,255,255,0.8)');
           poly.setAttribute('stroke-width', '2');
         } else if (isActive) {
-          poly.setAttribute('fill', 'rgba(255,255,255,0.08)');
+          poly.setAttribute('fill', 'rgba(255,255,255,0.75)');
           poly.setAttribute('stroke', pw.accent);
           poly.setAttribute('stroke-width', '3.2');
         } else {
-          poly.setAttribute('fill', 'rgba(0,0,0,0.18)');
-          poly.setAttribute('stroke', 'rgba(0,0,0,0.34)');
-          poly.setAttribute('stroke-width', '1.8');
+          poly.setAttribute('fill', 'rgba(255,255,255,0.45)');
+          poly.setAttribute('stroke', 'rgba(1,32,52,0.18)');
+          poly.setAttribute('stroke-width', '1.6');
         }
 
         poly.addEventListener('click', (e) => {

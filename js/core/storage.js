@@ -1,23 +1,47 @@
 /**
- * Offline-First Local Storage Engine (IndexedDB with localStorage fallback)
- * v2.0: Adds learnedSections tracking, lessonOverrides, fontEverywhere, lightReader, hapticsEnabled
+ * Isolated Offline Storage for ÖÄK Ausbildungs-Kompass Demo
+ * Completely separate DB_NAME from private Klinika app so data never collides on GitHub Pages!
  */
 
-const DB_NAME = 'klinika_db_v1';
+const DB_NAME = 'oeak_demo_db_v1';
 const STORE_NAME = 'kv';
-const FALLBACK_KEY = 'klinika_state_v1';
+const FALLBACK_KEY = 'oeak_demo_state_v1';
 
 const DEFAULT_STATE = {
   version: 2,
   profile: {
-    name: 'Dr. Michael',
-    targetExamTitle: 'Start Basisausbildung',
-    targetExamDate: '2028-10-01',
+    name: 'Dr. Michael Apata',
+    targetExamTitle: 'Abschluss Basisausbildung',
+    targetExamDate: '2027-06-30',
     soundEnabled: true,
     hapticsEnabled: true,
     lessonFontScale: 1,
     fontEverywhere: false,
-    readerLightMode: false
+    readerLightMode: true
+  },
+  oeakProfile: {
+    onboarded: false,
+    name: 'Dr. Michael Apata',
+    arztnummer: 'ÖÄK-41892-W',
+    phase: 'basis',
+    bundesland: 'Wien',
+    laek: 'Ärztekammer für Wien',
+    institution: 'AKH Wien (MedUni Wien)',
+    department: 'Innere Medizin (Allgemein / Station)',
+    startDate: '2026-10-01',
+    completedMonths: 2,
+    uploadedRasterFile: null,
+    shareLocation: true,
+    shareCompetencies: true,
+    shareFeedback: true,
+    lastSyncAt: null
+  },
+  oeakUploads: [],
+  oeakFeedback: {
+    onboarding: 4,
+    supervision: 4,
+    workload: 3,
+    note: ''
   },
   stats: {
     totalSeconds: 0,
@@ -29,12 +53,12 @@ const DEFAULT_STATE = {
     diamondCrowns: 0,
     dailyLog: {}
   },
-  progress: {}, // cardId -> FSRS state
-  learnedSections: [], // sectionId[] already read via Learn-then-Test flow
+  progress: {},
+  learnedSections: [],
   ignoredTiles: [],
   favoritePathways: ['acs', 'dyspnoe'],
-  cardOverrides: {}, // cardId -> partial edited card fields
-  lessonOverrides: {}, // sectionId -> { heading, paragraphs, austriaNote, redFlag, pearl }
+  cardOverrides: {},
+  lessonOverrides: {},
   customPathways: [],
   customTiles: [],
   customCards: [],
@@ -74,6 +98,9 @@ function deepMergeDefault(raw) {
     ...structuredClone(DEFAULT_STATE),
     ...raw,
     profile: { ...DEFAULT_STATE.profile, ...(raw.profile || {}) },
+    oeakProfile: { ...DEFAULT_STATE.oeakProfile, ...(raw.oeakProfile || {}) },
+    oeakUploads: Array.isArray(raw.oeakUploads) ? raw.oeakUploads : [],
+    oeakFeedback: { ...DEFAULT_STATE.oeakFeedback, ...(raw.oeakFeedback || {}) },
     stats: {
       ...DEFAULT_STATE.stats,
       ...(raw.stats || {}),
@@ -105,7 +132,7 @@ export async function loadAppState() {
       });
       if (val) return deepMergeDefault(val);
     } catch {
-      // fall back to localStorage
+      // fallback
     }
   }
   try {
@@ -168,18 +195,12 @@ export function recordStudyActivity(state, { shieldsDelta = 0, secondsDelta = 0,
   }
 
   state.stats.totalSeconds += secondsDelta;
-  if (entry.shields > state.stats.mostShieldsInDay) {
-    state.stats.mostShieldsInDay = entry.shields;
-  }
-  if (entry.seconds > state.stats.mostSecondsInDay) {
-    state.stats.mostSecondsInDay = entry.seconds;
-  }
+  if (entry.shields > state.stats.mostShieldsInDay) state.stats.mostShieldsInDay = entry.shields;
+  if (entry.seconds > state.stats.mostSecondsInDay) state.stats.mostSecondsInDay = entry.seconds;
 
   const streak = computeCurrentStreak(state.stats.dailyLog);
   state.stats.currentStreak = streak;
-  if (streak > state.stats.bestStreak) {
-    state.stats.bestStreak = streak;
-  }
+  if (streak > state.stats.bestStreak) state.stats.bestStreak = streak;
 }
 
 function computeCurrentStreak(dailyLog) {
@@ -188,13 +209,9 @@ function computeCurrentStreak(dailyLog) {
   for (let i = 0; i < 3650; i++) {
     const key = getTodayKey(cursor);
     const log = dailyLog[key];
-    if (log && log.stamped) {
-      streak++;
-    } else if (i === 0) {
-      // Today not stamped yet
-    } else {
-      break;
-    }
+    if (log && log.stamped) streak++;
+    else if (i === 0) { /* ignore today */ }
+    else break;
     cursor.setDate(cursor.getDate() - 1);
   }
   return streak;

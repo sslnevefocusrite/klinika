@@ -1,9 +1,10 @@
-const CACHE_NAME = 'klinika-v2.0.1';
+const CACHE_NAME = 'oeak-demo-v1.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/styles.css',
+  './css/oeak.css',
   './assets/icon-192.svg',
   './assets/icon-512.svg',
   './assets/clinical/ecg_stemi_clean.jpg',
@@ -22,6 +23,7 @@ const CORE_ASSETS = [
   './js/figures/clinicalFigures.js',
   './js/data/continents.js',
   './js/data/drugGlossary.js',
+  './js/data/oeakData.js',
   './js/data/module_acs.js',
   './js/data/module_dyspnoe.js',
   './js/data/module_elektrolyte.js',
@@ -34,8 +36,10 @@ const CORE_ASSETS = [
   './js/views/sessionView.js',
   './js/views/lessonReader.js',
   './js/views/knowledgeBankView.js',
-  './js/views/challengeView.js',
-  './js/views/studioView.js'
+  './js/views/studioView.js',
+  './js/views/oeakOnboardingView.js',
+  './js/views/oeakRasterView.js',
+  './js/views/oeakChamberView.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -56,9 +60,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   const isImage = /\.(jpg|jpeg|png|webp|svg|woff2?)$/i.test(url.pathname);
-
   if (isImage) {
-    // Cache-first for clinical images & fonts (instant offline load)
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
@@ -73,8 +75,6 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
-  // Network-first with offline cache fallback for HTML/CSS/JS (so mobile edits appear immediately!)
   event.respondWith(
     fetch(event.request)
       .then((resp) => {

@@ -10,9 +10,9 @@ export const CONTINENTS = [
     mapLabel: 'Akut & Notfall',
     phase: 'basis',
     phaseLabel: 'Basisausbildung',
-    islandFill: '#492228',
-    islandStroke: '#592A32',
-    badgeColor: '#D94E4E',
+    islandFill: '#F6E0E4',
+    islandStroke: '#E8C5CC',
+    badgeColor: '#B81D38',
     centerHex: { q: -4, r: -4 }
   },
   {
@@ -21,9 +21,9 @@ export const CONTINENTS = [
     mapLabel: 'Innere',
     phase: 'basis',
     phaseLabel: 'Basisausbildung',
-    islandFill: '#2C4621',
-    islandStroke: '#38582B',
-    badgeColor: '#67B335',
+    islandFill: '#DDF0E8',
+    islandStroke: '#C1E2D4',
+    badgeColor: '#0E7C5B',
     centerHex: { q: -5, r: 3 }
   },
   {
@@ -32,9 +32,9 @@ export const CONTINENTS = [
     mapLabel: 'Pharma',
     phase: 'basis',
     phaseLabel: 'Basisausbildung',
-    islandFill: '#1F3F44',
-    islandStroke: '#295157',
-    badgeColor: '#36A09E',
+    islandFill: '#D7EDF5',
+    islandStroke: '#B9DFEC',
+    badgeColor: '#007C9E',
     centerHex: { q: 3, r: 1 }
   },
   {
@@ -43,9 +43,9 @@ export const CONTINENTS = [
     mapLabel: 'Diagnostik',
     phase: 'basis',
     phaseLabel: 'Basisausbildung',
-    islandFill: '#213552',
-    islandStroke: '#2A4469',
-    badgeColor: '#3B82D6',
+    islandFill: '#D6E8F8',
+    islandStroke: '#B7D6F0',
+    badgeColor: '#006EB3',
     centerHex: { q: 3, r: -5 }
   },
   {
@@ -54,9 +54,9 @@ export const CONTINENTS = [
     mapLabel: 'Chirurgie',
     phase: 'basis',
     phaseLabel: 'Basisausbildung',
-    islandFill: '#4D3F19',
-    islandStroke: '#614F20',
-    badgeColor: '#D4A12A',
+    islandFill: '#F4EBD3',
+    islandStroke: '#E5D5AC',
+    badgeColor: '#A87314',
     centerHex: { q: -3, r: 10 }
   },
   {
@@ -65,9 +65,9 @@ export const CONTINENTS = [
     mapLabel: 'Neuro & Psych',
     phase: 'basis',
     phaseLabel: 'Basisausbildung',
-    islandFill: '#3B265E',
-    islandStroke: '#4B3178',
-    badgeColor: '#8B5CF6',
+    islandFill: '#E5E2F6',
+    islandStroke: '#CFC9EC',
+    badgeColor: '#5647B8',
     centerHex: { q: 9, r: -3 }
   },
   {
@@ -75,10 +75,10 @@ export const CONTINENTS = [
     name: 'Allgemeinmedizin',
     mapLabel: 'Allgemeinmed.',
     phase: 'amufm',
-    phaseLabel: 'AMuFM Erweiterung',
-    islandFill: '#4F2237',
-    islandStroke: '#662C47',
-    badgeColor: '#D95387',
+    phaseLabel: 'Sonderfach AMuFM',
+    islandFill: '#D7E6F2',
+    islandStroke: '#B8D2E8',
+    badgeColor: '#012034',
     centerHex: { q: 9, r: 4 }
   },
   {
@@ -86,10 +86,10 @@ export const CONTINENTS = [
     name: 'Prävention & Langzeit',
     mapLabel: 'Prävention',
     phase: 'amufm',
-    phaseLabel: 'AMuFM Erweiterung',
-    islandFill: '#3E441E',
-    islandStroke: '#4F5726',
-    badgeColor: '#9AA838',
+    phaseLabel: 'Sonderfach AMuFM',
+    islandFill: '#E2EEDB',
+    islandStroke: '#C8DFBD',
+    badgeColor: '#3B7A28',
     centerHex: { q: 4, r: 9 }
   }
 ];
